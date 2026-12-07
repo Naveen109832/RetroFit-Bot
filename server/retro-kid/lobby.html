@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retro Kid · Lobby</title>
+  <meta name="description" content="Check in, choose a data source and enter the Retro Kid machine dashboard.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 76'%3E%3Crect x='1' y='1' width='94' height='74' rx='15' fill='%237fa9a8'/%3E%3Crect x='6' y='6' width='84' height='64' rx='11' fill='%2303070c'/%3E%3Cpath d='M22 36q9-14 18 0M56 36q9-14 18 0' fill='none' stroke='%234db8ff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M34 48h28q0 14-14 14t-14-14z' fill='%234db8ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/lobby.css">
+  <script>/* play the start-up splash once per browser tab (decided before first paint, so there is no flash) */
+    try { document.documentElement.classList.add(sessionStorage.getItem('rk-splash') ? 'no-splash' : 'splash-on'); } catch (e) { document.documentElement.classList.add('no-splash'); }
+  </script>
+</head>
+<body class="lobby">
+<!-- Start-up splash: the robot is the logo -->
+<div class="splash" id="splash" role="status" aria-live="polite" aria-label="Retro Kid is starting">
+  <div class="splash__inner">
+    <div class="splash__stage">
+      <div class="splash__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="splash__bot" aria-hidden="true">
+        <svg viewBox="0 0 96 76">
+          <rect class="face__bezel" x=".6" y=".6" width="94.8" height="74.8" rx="15"/>
+          <rect class="face__screen" x="4" y="4" width="88" height="68" rx="12"/>
+          <g class="splash__eyes">
+            <path d="M22 36q9-14 18 0M56 36q9-14 18 0" fill="none" stroke="#4db8ff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path class="splash__mouth" d="M34 48h28q0 14-14 14t-14-14z" fill="#4db8ff"/>
+          <rect class="splash__scan" x="4" y="4" width="88" height="3"/>
+          <path class="face__gloss" d="M10 11q12-5 26-5"/>
+        </svg>
+      </div>
+    </div>
+    <p class="splash__word">RETRO KID</p>
+    <p class="splash__tag">Industrial Companion System</p>
+    <div class="splash__load">
+      <div class="splash__bar" aria-hidden="true"><i></i></div>
+      <p class="splash__status" id="splash-status">Powering on</p>
+    </div>
+  </div>
+  <p class="splash__skip">Click or press any key to skip</p>
+</div>
+
+<canvas class="bg-canvas" id="bg" aria-hidden="true"></canvas>
+
+<main class="wrap" id="main">
+  <header class="top">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 96 76" width="40" height="32" aria-hidden="true"><rect x=".6" y=".6" width="94.8" height="74.8" rx="15" fill="#7fa9a8" stroke="#3d6f70" stroke-width="2"/><rect x="4" y="4" width="88" height="68" rx="12" fill="#03070c"/><path d="M22 36q9-14 18 0M56 36q9-14 18 0" fill="none" stroke="#4db8ff" stroke-width="5" stroke-linecap="round"/><path d="M34 48h28q0 14-14 14t-14-14z" fill="#4db8ff"/></svg>
+      </span>
+      <span class="brand__text"><strong>RETRO KID</strong><small>Industrial Companion System</small></span>
+    </div>
+    <p class="clock" aria-label="Current time"><time id="clock">--:--</time></p>
+  </header>
+
+  <section class="hero" aria-labelledby="hello">
+    <!-- Robot -->
+    <div class="robot stage" id="robot" data-mood="happy" data-speaking="false">
+      <div class="stage__glow" aria-hidden="true"></div>
+      <button type="button" class="face-btn" id="face-btn" aria-label="Say hello to the robot">
+        <div class="face" id="face">
+          <svg viewBox="0 0 96 76" aria-hidden="true">
+            <rect class="face__bezel" x=".6" y=".6" width="94.8" height="74.8" rx="15"/>
+            <rect class="face__screen" x="4" y="4" width="88" height="68" rx="12"/>
+            <g class="look" id="look">
+              <g class="face__ink">
+                <g data-for="happy">
+                  <path d="M22 36q9-14 18 0M56 36q9-14 18 0" class="stroke"/>
+                  <path d="M34 48h28q0 14-14 14t-14-14z" class="fill"/>
+                </g>
+                <g data-for="watch">
+                  <ellipse cx="31" cy="36" rx="6" ry="8"/><ellipse cx="65" cy="36" rx="6" ry="8"/>
+                  <rect class="mouth" x="36" y="52" width="24" height="4" rx="2"/>
+                </g>
+                <g data-for="worried">
+                  <ellipse cx="31" cy="38" rx="6" ry="8"/><ellipse cx="65" cy="38" rx="6" ry="8"/>
+                  <path d="M21 28l16-7M75 28L59 21" class="stroke"/>
+                  <rect class="mouth" x="36" y="54" width="24" height="4" rx="2"/>
+                </g>
+                <g data-for="alert">
+                  <ellipse cx="31" cy="36" rx="8" ry="10"/><ellipse cx="65" cy="36" rx="8" ry="10"/>
+                  <path d="M20 24l16 4M76 24L60 28" class="stroke"/>
+                  <rect class="mouth" x="34" y="53" width="28" height="6" rx="3"/>
+                </g>
+              </g>
+            </g>
+            <path class="face__gloss" d="M10 11q12-5 26-5"/>
+          </svg>
+        </div>
+      </button>
+      <p class="bubble" id="bubble" role="status" aria-live="polite">Hi! Tap me to say hello.</p>
+      <div class="moods" role="group" aria-label="Try the robot's moods">
+        <span class="label label--muted">Try a mood</span>
+        <button type="button" class="btn btn--tiny" data-mood="happy" aria-pressed="true">Calm</button>
+        <button type="button" class="btn btn--tiny" data-mood="watch" aria-pressed="false">Alert</button>
+        <button type="button" class="btn btn--tiny" data-mood="worried" aria-pressed="false">Worried</button>
+        <button type="button" class="btn btn--tiny" data-mood="alert" aria-pressed="false">Alarmed</button>
+      </div>
+    </div>
+
+    <!-- Check-in -->
+    <form class="card checkin" id="checkin" novalidate>
+      <p class="eyebrow">Machine intelligence · Plant 01</p>
+      <h1 id="hello">Welcome to Retro Kid</h1>
+      <p class="lead">Your robot companion watches Asset M1 for heat and frequency. Check in, pick a data source and step into the dashboard.</p>
+
+      <div class="field">
+        <label class="label" for="name">1 · Who is on shift?</label>
+        <input id="name" name="name" type="text" maxlength="24" autocomplete="name" placeholder="Your name (optional)">
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">2 · Data source</legend>
+        <div class="seg seg--wide" role="group" aria-label="Data source">
+          <button type="button" class="seg__btn" data-mode="demo" aria-pressed="true">Demo simulation</button>
+          <button type="button" class="seg__btn" data-mode="live" aria-pressed="false">Live ESP32</button>
+        </div>
+        <div class="live" id="live" hidden>
+          <div class="live__row">
+            <input id="ws" type="text" inputmode="url" placeholder="Leave empty to use the RetroFit laptop server" aria-label="ESP32 address" autocomplete="off">
+            <button type="button" class="btn" id="ws-test">Test connection</button>
+          </div>
+          <p class="hint" id="ws-status" role="status" aria-live="polite">Leave the box empty to read live data from the RetroFit laptop server, then press Test.</p>
+        </div>
+        <label class="check" id="fault-row">
+          <input type="checkbox" id="fault"> <span>Start the demo in a fault scenario (heat + frequency rising)</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="field field--inline">
+        <legend class="label">3 · Preferences</legend>
+        <div class="prefs">
+          <div class="seg" role="group" aria-label="Temperature unit">
+            <button type="button" class="seg__btn" data-unit="F" aria-pressed="true">°F</button>
+            <button type="button" class="seg__btn" data-unit="C" aria-pressed="false">°C</button>
+          </div>
+          <button type="button" class="toggle" id="alarm" role="switch" aria-checked="true"><i></i><span>Alarm sound</span></button>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn--primary" id="enter">Enter dashboard <span aria-hidden="true">→</span></button>
+      <p class="hint hint--center">Press <kbd>Enter</kbd> to continue</p>
+    </form>
+
+    <!-- Live preview -->
+    <aside class="card preview" aria-label="Machine preview" id="preview" data-state="normal">
+      <header>
+        <p class="label">Asset M1 · Pump station</p>
+        <span class="status" id="pv-chip"><i class="dot"></i><span>Normal</span></span>
+      </header>
+      <div class="preview__grid">
+        <div><p class="label label--muted">Temperature</p><p class="big"><output id="pv-temp">--</output><small id="pv-unit">°F</small></p></div>
+        <div><p class="label label--muted">Frequency</p><p class="big"><output id="pv-vib">--</output><small>× base</small></p></div>
+      </div>
+      <svg class="pv-spark" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path id="pv-line"/></svg>
+      <p class="hint" id="pv-note">Preview of the simulated feed.</p>
+    </aside>
+  </section>
+
+  <footer class="foot"><span>Retro Kid / Remote monitoring assistant</span><span>Tip: click the robot, or move the mouse and watch its eyes</span></footer>
+</main>
+
+<!-- Launch sequence shown while entering the dashboard -->
+<div class="launch" id="launch" hidden role="status" aria-live="polite">
+  <div class="launch__inner">
+    <div class="launch__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="launch__face" aria-hidden="true">
+      <svg viewBox="0 0 96 76">
+        <rect class="face__bezel" x=".6" y=".6" width="94.8" height="74.8" rx="15"/>
+        <rect class="face__screen" x="4" y="4" width="88" height="68" rx="12"/>
+        <g class="launch__eyes">
+          <path d="M22 36q9-14 18 0M56 36q9-14 18 0" fill="none" stroke="#4db8ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M34 48h28q0 14-14 14t-14-14z" fill="#4db8ff"/>
+        </g>
+        <rect class="launch__scan" x="4" y="4" width="88" height="3"/>
+      </svg>
+    </div>
+    <p class="launch__title">RETRO KID</p>
+    <ul class="launch__steps">
+      <li>Waking the robot</li>
+      <li>Calibrating sensors</li>
+      <li>Loading machine baseline</li>
+      <li>Opening dashboard</li>
+    </ul>
+    <div class="launch__bar" aria-hidden="true"><i></i></div>
+  </div>
+  <button type="button" class="btn btn--tiny launch__skip" id="launch-skip">Skip</button>
+</div>
+
+<script src="js/splash.js"></script>
+<script src="js/lobby.js"></script>
+</body>
+</html>
